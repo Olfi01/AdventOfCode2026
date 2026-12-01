@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"crazypokemondev.de/aoc2026/common"
+	"github.com/atotto/clipboard"
 )
 
 var days = map[int]common.Day{
@@ -39,5 +40,7 @@ func main() {
 		fmt.Println(err)
 		return
 	}
-	days[day].Solve(input)
+	solution := days[day].Solve(input)
+	fmt.Println(solution)
+	clipboard.WriteAll(solution)
 }

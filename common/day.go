@@ -1,5 +1,5 @@
 package common
 
 type Day interface {
-	Solve(input string)
+	Solve(input string) string
 }

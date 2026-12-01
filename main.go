@@ -18,29 +18,61 @@ var days = map[int]common.Day{
 
 func main() {
 	r := bufio.NewReader(os.Stdin)
+
 	currentDay := time.Now().Day()
 	fmt.Printf("Which day to run? [%d]\n", currentDay)
 	s, err := r.ReadString('\n')
-	if (err != nil) {
+	if err != nil {
 		fmt.Println(err)
 		return
 	}
-	day := 0
-	if (strings.TrimSpace(s) == "") {
+	var day int
+	if strings.TrimSpace(s) == "" {
 		day = currentDay
 	} else {
-		day, err = strconv.Atoi(s)
-		if (err != nil) {
+		day, err = strconv.Atoi(strings.TrimSpace(s))
+		if err != nil {
 			fmt.Println(err)
 			return
 		}
 	}
-	input, err := common.GetInput(day)
-	if (err != nil) {
+
+	fmt.Println("Which part to run? [1]")
+	s1, err := r.ReadString('\n')
+	if err != nil {
 		fmt.Println(err)
 		return
 	}
-	solution := days[day].Solve(input)
+	var part int
+	if strings.TrimSpace(s1) == "" {
+		part = 1
+	} else {
+		part, err = strconv.Atoi(strings.TrimSpace(s1))
+		if err != nil {
+			fmt.Println(err)
+			return
+		}
+	}
+
+	input, err := common.GetInput(day)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	var solution string
+	switch part {
+	case 1:
+		solution, err = days[day].Part1(input)
+	case 2:
+		solution, err = days[day].Part2(input)
+	default:
+		fmt.Println("Invalid part.")
+		return
+	}
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
 	fmt.Println(solution)
 	clipboard.WriteAll(solution)
 }

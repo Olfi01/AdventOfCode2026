@@ -7,7 +7,14 @@
       "label": "start dlv",
       "type": "shell",
       "command": "dlv debug --headless --listen=:2345 --api-version=2",
-      "options": { "cwd": "${workspaceFolder}" },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "LD_LIBRARY_PATH": "${workspaceFolder}/../z3/build:$LD_LIBRARY_PATH",
+          "CGO_CFLAGS": "-I${workspaceFolder}/../z3/src/api",
+          "CGO_LDFLAGS": "-L${workspaceFolder}/../z3/build -lz3"
+        }
+      },
       "problemMatcher": [],
       "group": {
         "kind": "build",

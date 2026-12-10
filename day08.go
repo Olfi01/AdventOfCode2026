@@ -1,6 +1,7 @@
 package main
 
 import (
+	"math"
 	"regexp"
 	"slices"
 	"strconv"
@@ -41,15 +42,10 @@ func findRuneAt(seed string, index int) rune {
 		return []rune(seed)[index-1]
 	}
 	indexInExpansion := index - len(seed)
-	requiredN := -1
-	for n := range 100000000000000 {
-		if (n*(n+1))/2 >= indexInExpansion {
-			requiredN = n
-			break
-		}
-	}
-	lastIndexInExpansion := (requiredN * (requiredN + 1)) / 2
-	wantedIndex := lastIndexInExpansion - indexInExpansion + requiredN
+	// fancy inverse triangle number formula that I definitely didn't just look up
+	n := int(math.Ceil((math.Sqrt(float64(8*indexInExpansion+1)) - 1) / 2))
+	lastIndexInExpansion := (n * (n + 1)) / 2
+	wantedIndex := lastIndexInExpansion - indexInExpansion + n
 	return findRuneAt(seed, wantedIndex)
 }
 
